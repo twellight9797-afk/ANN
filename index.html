@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Premium Customer CRM</title>
+    <style>
+        :root { --red: #ff4d4d; --yellow: #ffcc00; --green: #2ecc71; --dark-bg: #1a1a1a; --card-bg: #2d2d2d; --text: #e0e0e0; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--dark-bg); color: var(--text); padding: 15px; font-size: 14px; }
+        .container { max-width: 700px; margin: auto; background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        h2 { text-align: center; font-size: 1.2rem; letter-spacing: 1px; color: #fff; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-size: 12px; color: #bbb; }
+        
+        input, textarea, select { width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #444; border-radius: 5px; background: #333; color: #fff; font-size: 13px; }
+        
+        /* အရောင်ရွေးချယ်မှု */
+        .color-selector { display: flex; gap: 15px; margin-bottom: 20px; }
+        .color-option { cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 11px; }
+        .dot { height: 18px; width: 18px; border-radius: 50%; display: inline-block; }
+
+        .issue-pair { background: #383838; padding: 10px; border-radius: 5px; margin-bottom: 10px; border-left: 3px solid #3498db; }
+        .issue-pair h5 { margin: 0 0 8px 0; font-size: 12px; color: #3498db; }
+
+        button { cursor: pointer; border: none; border-radius: 5px; font-weight: bold; transition: 0.2s; font-size: 12px; }
+        .btn-add { background: #444; color: #eee; padding: 5px 10px; margin-bottom: 15px; }
+        .btn-save { background: #27ae60; color: white; width: 100%; padding: 12px; font-size: 14px; }
+
+        /* ရှာဖွေမှုအပိုင်း */
+        .search-section { margin-top: 30px; border-top: 1px solid #444; pt: 20px; }
+        .search-input { border: 2px solid #3498db; background: #222; padding: 12px; border-radius: 25px; }
+
+        /* ရလဒ်ပြသမှု */
+        .result-card { margin-top: 15px; padding: 15px; border-radius: 10px; display: none; }
+        .action-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-action { flex: 1; padding: 8px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .detail-box { background: rgba(0,0,0,0.3); padding: 10px; margin-top: 10px; border-radius: 5px; display: none; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>CUSTOMER DATABASE (DARK MODE)</h2>
+
+    <label>CUSTOMER NAME</label>
+    <input type="text" id="custName" placeholder="အမည်ရိုက်ပါ">
+
+    <label>LEVEL (အရောင်ရွေးရန်)</label>
+    <div class="color-selector">
+        <label class="color-option"><input type="radio" name="level" value="red"> <span class="dot" style="background:var(--red)"></span> အနီ</label>
+        <label class="color-option"><input type="radio" name="level" value="yellow"> <span class="dot" style="background:var(--yellow)"></span> အဝါ</label>
+        <label class="color-option"><input type="radio" name="level" value="green" checked> <span class="dot" style="background:var(--green)"></span> အစိမ်း</label>
+    </div>
+
+    <div id="issuesContainer">
+        <div class="issue-pair">
+            <h5>ပြဿနာ နှင့် ဖြေရှင်းနည်း (၁)</h5>
+            <textarea class="issue-text" rows="1" placeholder="ပြဿနာ"></textarea>
+            <textarea class="solution-text" rows="1" placeholder="ဖြေရှင်းနည်း"></textarea>
+        </div>
+    </div>
+    <button class="btn-add" onclick="addIssue()">+ ထပ်တိုးမည်</button>
+
+    <div style="display: flex; gap: 10px;">
+        <div style="flex:1">
+            <label>ORDER အကြောင်းအရာ</label>
+            <textarea id="orderDetail" rows="2" placeholder="မှာယူသည့်ပစ္စည်းများ"></textarea>
+        </div>
+        <div style="flex:1">
+            <label>အမ်းငွေ မှတ်တမ်း</label>
+            <textarea id="changeDetail" rows="2" placeholder="အမ်းငွေအသေးစိတ်"></textarea>
+        </div>
+    </div>
+
+    <button class="btn-save" onclick="saveData()">DATA သိမ်းဆည်းမည်</button>
+
+    <div class="search-section">
+        <input type="text" id="searchInput" class="search-input" placeholder="နာမည်ရိုက်၍ ရှာဖွေပါ..." onkeyup="searchData()">
+        
+        <div id="resultCard" class="result-card">
+            <h3 id="resName" style="margin:0"></h3>
+            <p id="resLevel" style="font-size:11px; margin: 5px 0;"></p>
+            
+            <div class="action-btns">
+                <button class="btn-action" onclick="toggleDetail('resIssues')">ISSUES</button>
+                <button class="btn-
